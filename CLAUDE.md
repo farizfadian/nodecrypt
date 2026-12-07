@@ -33,9 +33,17 @@ Auth        : OIDC Trusted Publishing (no token, no rotation) — see "Publishin
 | PyCrypt | github.com/farizfadian/pycrypt | Python 3.8+ | pycrypt-jasypt (PyPI) |
 | **NodeCrypt** | github.com/farizfadian/nodecrypt | **Node.js 18+** | **nodecrypt-jasypt (npm)** |
 | PHPCrypt | github.com/farizfadian/phpcrypt | PHP 8.1+ | farizfadian/phpcrypt (Packagist) |
+| RustCrypt | github.com/farizfadian/rustcrypt | Rust (MSRV 1.75) | rustcrypt-jasypt (crates.io) |
+| JavaCrypt | github.com/farizfadian/javacrypt | Java 8+ | io.github.farizfadian:javacrypt (Maven Central) |
 | Jasypt | jasypt.org | Java | org.jasypt (Maven) |
 
 **ALL USE JasyptEncryptor FOR CROSS-LANGUAGE COMPATIBILITY!**
+
+The six family libraries (Go, Python, Node, PHP, Rust, Java) are designed to share all three modes (`Encryptor`,
+`JasyptEncryptor`, `JasyptStrongEncryptor`) byte for byte. "Cross-language tested" under Publish & Release Status
+records which pairs have actually been run. Real Java Jasypt reads only the `JasyptEncryptor`
+(PBEWithMD5AndDES) mode, so a Java app that needs the other two modes uses JavaCrypt. JavaCrypt needs no OpenSSL
+legacy provider for DES. JavaCrypt v1.0.0 has been on Maven Central since 8 Dec 2026.
 
 ---
 
@@ -220,7 +228,7 @@ Tested against real Java Jasypt 1.9.3 (`org.jasypt:jasypt:1.9.3`, Java 25): fail
   value readable by Java.
 - `JasyptStrongEncryptor.decrypt(javaValue)` does **not** throw: it returns 16 garbage bytes + the plaintext.
 - This is the family layout (documented the same way in rustcrypt's CLAUDE.md). Moving to Java's layout breaks
-  existing ciphertext and must be a coordinated change across all five libraries. A dual-layout decrypt would need
+  existing ciphertext and must be a coordinated change across all six family libraries. A dual-layout decrypt would need
   an explicit option, because CBC without a MAC cannot reliably auto-detect the layout.
 - Repo tests only round-trip Node→Node, which is why this was never caught. `JasyptEncryptor` now has
   real Java vectors in `tests/jasypt-compat.test.ts`.
@@ -339,7 +347,7 @@ Provenance is published automatically (no `--provenance` flag needed).
 | CI | ✅ GitHub Actions (Node 18/20/22/24/26, multi-OS) |
 | Release | ✅ Auto-publish on `git tag v*` + push |
 | Auth | ✅ OIDC Trusted Publishing (no token, no 90-day rotation) |
-| Cross-language tested | ✅ Node ↔ GoCrypt CLI, all three classes, both directions (19 Nov 2026). ✅ Node ↔ Java Jasypt 1.9.3 for `JasyptEncryptor` only; strong mode ❌ (Known Issue 4). Python/PHP/Rust: same layout by code reading, not re-run |
+| Cross-language tested | ✅ Node ↔ GoCrypt CLI, all three classes, both directions (19 Nov 2026). ✅ Node ↔ Java Jasypt 1.9.3 for `JasyptEncryptor` only; strong mode ❌ (Known Issue 4). JavaCrypt ↔ NodeCrypt 1.0.1: three modes, both directions, checked once by hand on Windows with ASCII values (19 Nov 2026), not automated. Python/PHP/Rust: same layout by code reading, not re-run |
 
 ### How to release a new version:
 ```bash

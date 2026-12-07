@@ -20,7 +20,7 @@ If you're coming from Java/Spring Boot world and need to share encrypted configu
 - ✅ **TypeScript support** - Full type definitions included
 - ✅ **Multiple algorithms** - From legacy Jasypt to modern AES-256-GCM
 - ✅ **CLI tool included** - Encrypt/decrypt from command line
-- ✅ **Cross-platform** - Works with GoCrypt, PyCrypt, PHPCrypt, RustCrypt, and Java Jasypt (see the compatibility matrix below)
+- ✅ **Cross-platform** - Works with GoCrypt, PyCrypt, PHPCrypt, RustCrypt, JavaCrypt, and Java Jasypt (see the compatibility matrix below)
 
 ---
 
@@ -144,15 +144,18 @@ const enc = new JasyptStrongEncryptor(password);
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-Each GoCrypt row works in both directions and was checked with the GoCrypt CLI. PyCrypt, PHPCrypt and RustCrypt are
-designed to use the same byte layouts as GoCrypt for the same class names.
+Each GoCrypt row works in both directions and was checked with the GoCrypt CLI. PyCrypt, PHPCrypt, RustCrypt and
+JavaCrypt are designed to use the same byte layouts as GoCrypt for the same class names. JavaCrypt (Java 8+) was also
+checked by hand against NodeCrypt 1.0.1 in all three modes, in both directions (ASCII values, Windows).
 
 **(1)** `JasyptStrongEncryptor` uses the family layout `base64(salt ‖ ciphertext)`, with the IV derived from PBKDF2.
 Java Jasypt's `PBEWITHHMACSHA256ANDAES_256` (which needs an IV generator, normally `RandomIvGenerator`) writes
 `base64(salt ‖ random IV ‖ ciphertext)`. Both use the same key derivation, but their layouts differ, so neither can
 read the other's values. Decrypting a Java value with `JasyptStrongEncryptor` can even return corrupted text instead
-of throwing an error. To share values with Java, use `JasyptEncryptor`. Changing to Java's layout would have to be a
-coordinated change across all five family libraries.
+of throwing an error. To share values with Java, either use `JasyptEncryptor`, or use
+[JavaCrypt](https://github.com/farizfadian/javacrypt) in the Java application: it reads all three NodeCrypt modes,
+while Java Jasypt itself reads only the `JasyptEncryptor` one. Changing to Java Jasypt's layout would have to be a
+coordinated change across all six family libraries.
 
 ### Decrypt Values from Java
 
@@ -466,6 +469,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - [PyCrypt](https://github.com/farizfadian/pycrypt) - Jasypt-like encryption for Python
 - [PHPCrypt](https://github.com/farizfadian/phpcrypt) - Jasypt-like encryption for PHP
 - [RustCrypt](https://github.com/farizfadian/rustcrypt) - Jasypt-like encryption for Rust
+- [JavaCrypt](https://github.com/farizfadian/javacrypt) - Jasypt-like encryption for Java 8+, on Maven Central as `io.github.farizfadian:javacrypt` (reads all three NodeCrypt modes; no OpenSSL legacy provider needed for DES)
 - [Jasypt](http://www.jasypt.org/) - Original Java library
 
 ---
