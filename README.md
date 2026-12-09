@@ -144,9 +144,12 @@ const enc = new JasyptStrongEncryptor(password);
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-Each GoCrypt row works in both directions and was checked with the GoCrypt CLI. PyCrypt, PHPCrypt, RustCrypt and
-JavaCrypt are designed to use the same byte layouts as GoCrypt for the same class names. JavaCrypt (Java 8+) was also
-checked by hand against NodeCrypt 1.0.1 in all three modes, in both directions (ASCII values, Windows).
+The [family compatibility matrix](https://github.com/farizfadian/crypt-family-compat) tests all six family libraries
+(GoCrypt, RustCrypt, NodeCrypt, PyCrypt, PHPCrypt, JavaCrypt) against each other, in all three modes and both
+directions, with Java Jasypt 1.9.3 as an outside reference. Every library is installed from its published release,
+and the matrix runs in CI on every push and every week. The strong-mode cells against Java Jasypt are run too, and
+must come back unreadable (see (1)). Use PyCrypt 1.0.1 or later: PyCrypt 1.0.0's default mode cannot be read by the
+other libraries, and 1.0.0 is yanked on PyPI.
 
 **(1)** `JasyptStrongEncryptor` uses the family layout `base64(salt ‖ ciphertext)`, with the IV derived from PBKDF2.
 Java Jasypt's `PBEWITHHMACSHA256ANDAES_256` (which needs an IV generator, normally `RandomIvGenerator`) writes

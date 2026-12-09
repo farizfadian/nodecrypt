@@ -347,7 +347,7 @@ Provenance is published automatically (no `--provenance` flag needed).
 | CI | ✅ GitHub Actions (Node 18/20/22/24/26, multi-OS) |
 | Release | ✅ Auto-publish on `git tag v*` + push |
 | Auth | ✅ OIDC Trusted Publishing (no token, no 90-day rotation) |
-| Cross-language tested | ✅ Node ↔ GoCrypt CLI, all three classes, both directions (19 Nov 2026). ✅ Node ↔ Java Jasypt 1.9.3 for `JasyptEncryptor` only; strong mode ❌ (Known Issue 4). JavaCrypt ↔ NodeCrypt 1.0.1: three modes, both directions, checked once by hand on Windows with ASCII values (19 Nov 2026), not automated. Python/PHP/Rust: same layout by code reading, not re-run |
+| Cross-language tested | ✅ Automated since Dec 2026 by the family matrix (github.com/farizfadian/crypt-family-compat): all six family libraries against each other, three modes, both directions, plus Java Jasypt 1.9.3, each installed from its published release; CI on every push and weekly. As of 10 Dec 2026: NodeCrypt 1.0.1 against the current releases, 0 FAIL. Strong mode ↔ Java Jasypt ❌ (Known Issue 4), and the matrix checks it stays unreadable. Current results: the matrix badge and its README. PyCrypt 1.0.0 (yanked on PyPI) cannot read the family's default mode; README tells users to use 1.0.1+ |
 
 ### How to release a new version:
 ```bash
